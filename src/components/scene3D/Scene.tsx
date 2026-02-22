@@ -74,12 +74,7 @@ export default function Court() {
         <Suspense fallback={null}>
           <Physics gravity={[0, -9.81, 0]}>
             <Field />
-            {initRobots &&
-              initRobots.map((robot) => (
-                <Suspense fallback={null} key={robot.name}>
-                  <Robot robot={robot} />
-                </Suspense>
-              ))}
+            {initRobots && initRobots.map((robot) => <Robot robot={robot} key={robot.name} />)}
             <LidarPoints />
             <FrameEngine />
           </Physics>
