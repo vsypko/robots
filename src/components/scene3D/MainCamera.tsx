@@ -30,7 +30,7 @@ export default function MainCamera() {
         near={0.1}
         far={1000}
       />
-      {!fpv && <OrbitControls ref={controlsRef} camera={mainCamRef.current!} />}
+      {!fpv && <OrbitControls ref={controlsRef} />}
     </>
   );
 }

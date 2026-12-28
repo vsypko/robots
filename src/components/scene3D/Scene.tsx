@@ -2,7 +2,6 @@ import { Suspense, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { OrthographicCamera } from '@react-three/drei';
 import { SRGBColorSpace, type OrthographicCamera as OrthographicCameraType } from 'three';
-import Field from './Field';
 import Robot from '../robots/Robot';
 import { Physics } from '@react-three/rapier';
 import { LidarPoints } from './LidarPoints';
@@ -10,6 +9,7 @@ import MainCamera from './MainCamera';
 import useSettings from '../../context/useSettings';
 import FrameEngine from '../../engine/FrameEngine';
 import { initRobots } from '../../utils/types';
+import Desert from './Desert';
 
 function MultiCameraRender({
   topCam,
@@ -64,16 +64,24 @@ export default function Court() {
 
       {light && (
         <group>
-          <ambientLight intensity={2} />
-          <directionalLight castShadow position={[40, 70, 30]} shadow-mapSize={[1024, 1024]} intensity={2}>
-            <orthographicCamera attach="shadow-camera" args={[-30, 30, 30, -30]} />
+          <ambientLight intensity={1} />
+          <directionalLight
+            castShadow
+            position={[60, 45, 35]}
+            shadow-mapSize={[2048, 2048]}
+            shadow-bias={-0.0001}
+            shadow-normalBias={0.02}
+            intensity={2}
+          >
+            <orthographicCamera attach="shadow-camera" args={[-75, 75, 75, -75]} near={1} far={200} />
           </directionalLight>
         </group>
       )}
       <Suspense fallback={null}>
         <Suspense fallback={null}>
           <Physics gravity={[0, -9.81, 0]}>
-            <Field />
+            {/* <Field /> */}
+            <Desert />
             {initRobots && initRobots.map((robot) => <Robot robot={robot} key={robot.name} />)}
             <LidarPoints />
             <FrameEngine />

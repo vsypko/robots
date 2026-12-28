@@ -3,7 +3,7 @@ import { RapierRigidBody, RigidBody } from '@react-three/rapier';
 import type { GLTF } from 'three-stdlib';
 import type { Robot } from '../../utils/types';
 import { useEntityRegister } from '../../engine/entityRegister';
-import type { Group, Mesh, MeshStandardMaterial } from 'three';
+import { type Group, type Mesh, type MeshStandardMaterial } from 'three';
 import useSettings from '../../context/useSettings';
 
 type GLTFResult = GLTF & {

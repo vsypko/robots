@@ -33,12 +33,12 @@ export default function App() {
       <div className="absolute w-[7em] h-[7em] flex z-20 right-10 bottom-12 touch-none overscroll-none">
         <Joystick size={105} />
       </div>
-      {map && !light && (
-        <div className="absolute left-[0.9rem] top-[0.9rem] w-[11.5rem] h-[11.5rem] rounded-2xl border-slate-800 dark:border-slate-200 border overflow-hidden z-1" />
-      )}
-      <div className="w-full h-full rounded-2xl border-slate-800 dark:border-slate-200 border overflow-hidden">
+      <div className="size-full rounded-2xl border-slate-800 dark:border-slate-200 border overflow-hidden">
         <Scene />
       </div>
+      {map && !light && (
+        <div className="absolute left-4 top-4 size-46 rounded-xl border border-lime-500 overflow-hidden z-30" />
+      )}
     </div>
   );
 }
